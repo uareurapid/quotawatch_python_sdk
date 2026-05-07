@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "quotawatch"
+version = "0.0.1"
+description = "API usage monitoring SDK for Python"
+authors = ["Paulo"]
+license = "MIT"
+readme = "README.md"
+packages = [{include = "quotawatch"}]
+keywords = ["api", "rate-limit", "monitoring"]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+requests = {version = "^2.31.0", optional = true}
+httpx = {version = "^0.27.0", optional = true}
+
+[tool.poetry.extras]
+requests = ["requests"]
+httpx = ["httpx"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+mypy = "^1.10.0"
+ruff = "^0.4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
