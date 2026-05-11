@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import json
 import threading
-import time
-from datetime import datetime, timezone
 from typing import Any, Optional
 from urllib.request import urlopen, Request
 
 from .types import QuotaWatchConfig
+from .interceptors.requests_hook import install_requests_hook
+from .interceptors.httpx_hook import install_httpx_hook
 
 
 class QuotaWatch:
@@ -46,6 +46,10 @@ class QuotaWatch:
             target=self._flush_loop, daemon=True
         )
         self._flush_thread.start()
+
+        # Auto-patch requests and httpx if available
+        install_requests_hook(self._base_url_map, config.environment, self.record)
+        install_httpx_hook(self._base_url_map, config.environment, self.record)
 
     @classmethod
     def init(cls, config: QuotaWatchConfig) -> QuotaWatch:
