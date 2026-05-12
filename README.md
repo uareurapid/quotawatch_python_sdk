@@ -1,6 +1,6 @@
 # quotawatch
 
-Python SDK for [QuotaWatch](https://quotawatch.io) — passive API usage monitoring.
+Python SDK for [QuotaWatch](https://quotawatch.app) — passive API usage monitoring.
 
 **Never get surprised by a rate limit again.**
 
@@ -18,7 +18,7 @@ from quotawatch.types import QuotaWatchConfig, ApiConfig, ApiLimits
 
 QuotaWatch.init(QuotaWatchConfig(
     api_key="qw_live_your_key_here",
-    ingest_url="https://ingest.quotawatch.io",  # or http://localhost:3001 for local dev
+    ingest_url="https://ingest.quotawatch.app",  # or http://localhost:3001 for local dev
     environment="production",
     apis=[
         ApiConfig(
@@ -61,7 +61,7 @@ On `init()`, the SDK monkey-patches `requests.Session.send` and `httpx.Client.se
 
 ## Documentation
 
-Full docs at [quotawatch.io/docs/python](https://quotawatch.io/docs/python)
+Full docs at [quotawatch.app/docs/python](https://quotawatch.app/docs/python)
 
 ## License
 

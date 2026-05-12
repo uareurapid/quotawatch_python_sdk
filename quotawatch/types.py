@@ -25,6 +25,6 @@ class QuotaWatchConfig:
     api_key: str
     apis: list[ApiConfig]
     environment: str = "production"
-    ingest_url: str = "https://ingest.quotawatch.io"
+    ingest_url: str = "https://ingest.quotawatch.app"
     buffer_size: int = 500
     flush_interval_seconds: float = 5.0
