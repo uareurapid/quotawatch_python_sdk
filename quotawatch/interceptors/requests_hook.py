@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable
 
 
-_RATELIMIT_PREFIXES = ("x-ratelimit-", "ratelimit-", "x-rate-limit-")
+_RATELIMIT_PREFIXES = ("x-ratelimit-", "ratelimit-", "x-rate-limit-", "anthropic-ratelimit-")
 
 
 def _extract_rate_limit_headers(headers: Any) -> dict[str, str]:
