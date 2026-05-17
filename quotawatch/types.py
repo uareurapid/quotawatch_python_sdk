@@ -9,6 +9,9 @@ class ApiLimits:
     requests_per_hour: Optional[int] = None
     requests_per_day: Optional[int] = None
     requests_per_month: Optional[int] = None
+    tokens_per_minute: Optional[int] = None
+    tokens_per_day: Optional[int] = None
+    tokens_per_month: Optional[int] = None
 
 
 @dataclass

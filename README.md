@@ -27,6 +27,7 @@ QuotaWatch.init(QuotaWatchConfig(
             limits=ApiLimits(
                 requests_per_minute=60,
                 requests_per_day=10_000,
+                tokens_per_day=1_000_000,
             ),
         ),
     ],
